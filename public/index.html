@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المعهد التكنولوجي العالي ببني سويف | الصفحة الرئيسية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/brand-variables.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="home">
+  <div id="hti-header"></div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hti-hero">
+      <div class="container position-relative" style="z-index: 2;">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7 hti-fade-up">
+            <span class="hti-hero-badge">
+              <i class="fa-solid fa-microchip"></i>
+              مؤسسة تعليمية وتكنولوجية رائدة
+            </span>
+            <h1 class="hti-hero-title" id="hero-inst-name">المعهد التكنولوجي العالي ببني سويف</h1>
+            <p class="hti-hero-desc" id="hero-inst-address">جاري تحميل بيانات المعهد...</p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="departments.html" class="btn btn-hti-accent btn-lg">
+                <i class="fa-solid fa-layer-group ms-2"></i>استكشف الأقسام العلمية
+              </a>
+              <a href="about.html" class="btn btn-outline-light btn-lg fw-bold">
+                <i class="fa-solid fa-circle-info ms-2"></i>عن المعهد
+              </a>
+            </div>
+          </div>
+          <div class="col-lg-5 hti-fade-up">
+            <div class="hti-hero-logo-card">
+              <img src="assets/images/hti-logo.jpg" alt="الشعار الرسمي للمعهد التكنولوجي العالي ببني سويف">
+              <div class="mt-3 pt-2 border-top">
+                <div class="fw-bold text-dark small" id="hero-dean-label">عميد المعهد</div>
+                <div class="fw-bold" style="color: var(--hti-green);" id="hero-dean-name">جاري التحميل...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live KPIs from Institute_DB -->
+    <section class="py-4 hti-kpi-strip">
+      <div class="container">
+        <div class="row g-3" id="home-kpis">
+          <div class="col-6 col-lg-3">
+            <div class="hti-kpi-card">
+              <div class="hti-icon-box hti-icon-green"><i class="fa-solid fa-sitemap"></i></div>
+              <div>
+                <div class="hti-kpi-value" id="kpi-departments">-</div>
+                <div class="hti-kpi-label">أقسام علمية</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="hti-kpi-card">
+              <div class="hti-icon-box hti-icon-orange"><i class="fa-solid fa-chalkboard-user"></i></div>
+              <div>
+                <div class="hti-kpi-value" id="kpi-teaching">-</div>
+                <div class="hti-kpi-label">أعضاء هيئة التدريس</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="hti-kpi-card">
+              <div class="hti-icon-box hti-icon-green"><i class="fa-solid fa-building-columns"></i></div>
+              <div>
+                <div class="hti-kpi-value" id="kpi-rooms">-</div>
+                <div class="hti-kpi-label">قاعات ومدرجات ومعامل</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="hti-kpi-card">
+              <div class="hti-icon-box hti-icon-charcoal"><i class="fa-solid fa-user-tie"></i></div>
+              <div>
+                <div class="hti-kpi-value" id="kpi-offices">-</div>
+                <div class="hti-kpi-label">إدارات ومكاتب</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Academic Departments -->
+    <section class="hti-section">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 hti-section-heading">
+          <div>
+            <span class="hti-section-eyebrow">التخصصات الأكاديمية</span>
+            <h2 class="hti-section-title">الأقسام العلمية بالمعهد</h2>
+            <p class="hti-section-subtitle">الأقسام المعتمدة والمسجلة في قاعدة بيانات المعهد</p>
+          </div>
+          <a href="departments.html" class="btn btn-hti-outline">
+            <span>عرض جميع الأقسام</span> <i class="fa-solid fa-arrow-left"></i>
+          </a>
+        </div>
+        <div class="row g-4" id="home-departments-grid">
+          <div class="col-12 text-center py-4 text-muted">جاري تحميل الأقسام العلمية...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Campus Facilities / Classrooms Summary -->
+    <section class="hti-section hti-section-alt">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 hti-section-heading">
+          <div>
+            <span class="hti-section-eyebrow">البنية التحتية التعليمية</span>
+            <h2 class="hti-section-title">القاعات والمدرجات والمعامل</h2>
+            <p class="hti-section-subtitle">توزيع المرافق الدراسية والسعة الاستيعابية المتاحة للطلاب</p>
+          </div>
+          <a href="classrooms.html" class="btn btn-hti-outline">
+            <span>استعراض جميع القاعات</span> <i class="fa-solid fa-arrow-left"></i>
+          </a>
+        </div>
+        <div class="row g-4" id="home-rooms-summary"></div>
+      </div>
+    </section>
+
+    <!-- Latest News & Activities/Competitions -->
+    <section class="hti-section">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <div class="d-flex justify-content-between align-items-end mb-3">
+              <div>
+                <span class="hti-section-eyebrow">المركز الإعلامي</span>
+                <h2 class="hti-section-title fs-4 mb-0">أحدث الأخبار والإعلانات</h2>
+              </div>
+              <a href="news.html" class="fw-bold small d-inline-flex align-items-center gap-1"><span>كل الأخبار</span> <i class="fa-solid fa-arrow-left"></i></a>
+            </div>
+            <div id="home-news-list"></div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="d-flex justify-content-between align-items-end mb-3">
+              <div>
+                <span class="hti-section-eyebrow">الحياة الجامعية</span>
+                <h2 class="hti-section-title fs-4 mb-0">الأنشطة والمسابقات</h2>
+              </div>
+              <a href="activities.html" class="fw-bold small d-inline-flex align-items-center gap-1"><span>عرض الكل</span> <i class="fa-solid fa-arrow-left"></i></a>
+            </div>
+            <div id="home-events-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="hti-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/pages/home.js"></script>
+</body>
+</html>

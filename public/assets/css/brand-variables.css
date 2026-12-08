@@ -1,0 +1,63 @@
+/* ==========================================================================
+   الهوية البصرية الرسمية - المعهد التكنولوجي العالي ببني سويف (HTI - Beni Suef)
+   الألوان مستخرجة بدقة من الشعار الرسمي للمعهد:
+   - الأخضر الداكن الرسمي (#15532D): السهم المحيط والشريط الإنجليزي
+   - البرتقالي التقني (#CF5F05): الشكل الهندسي الصاعد يسار الشعار
+   - الأسود الفحمي (#1A1B19): الترس الميكانيكي والشريحة الإلكترونية والشريط العربي
+   - الفضي المعدني (#C8CECA): الحواف والإطارات المعدنية للشعار
+   ========================================================================== */
+
+:root {
+  /* الألوان الأساسية المستخرجة من اللوجو */
+  --hti-green: #15532D;
+  --hti-green-dark: #0D3A1F;
+  --hti-green-darker: #082614;
+  --hti-green-light: #1E6E3E;
+  --hti-green-soft: #E9F2EC;
+  --hti-green-subtle: rgba(21, 83, 45, 0.08);
+
+  /* اللون الثانوي المستخرج من اللوجو */
+  --hti-orange: #CF5F05;
+  --hti-orange-dark: #A84A00;
+  --hti-orange-light: #E5741A;
+  --hti-orange-soft: #FDF1E6;
+  --hti-orange-subtle: rgba(207, 95, 5, 0.10);
+
+  /* الداكن والرمادي الفحمي المستخرج من اللوجو */
+  --hti-charcoal: #1A1B19;
+  --hti-charcoal-light: #2B2D2A;
+  --hti-ink: #1A1B19;
+  --hti-ink-muted: #4A504B;
+  --hti-ink-light: #6C736E;
+
+  /* المحايدة والخلفيات والحدود */
+  --hti-white: #FFFFFF;
+  --hti-bg: #F6F8F6;
+  --hti-surface: #FFFFFF;
+  --hti-surface-alt: #EFF3F0;
+  --hti-silver: #C8CECA;
+  --hti-border: #DCE2DD;
+  --hti-border-strong: #C4CCC6;
+
+  /* حالات وظيفية متناغمة مع الهوية */
+  --hti-success: #15532D;
+  --hti-warning: #CF5F05;
+  --hti-danger: #B42318;
+  --hti-danger-soft: #FEF3F2;
+
+  /* التدرجات المعتمدة من ألوان الشعار فقط */
+  --hti-gradient-hero: linear-gradient(135deg, #0D3A1F 0%, #15532D 55%, #1A1B19 100%);
+  --hti-gradient-brand: linear-gradient(135deg, #15532D 0%, #1E6E3E 100%);
+  --hti-gradient-accent: linear-gradient(135deg, #CF5F05 0%, #E5741A 100%);
+
+  /* الخطوط والمسافات والظلال */
+  --hti-font-family: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
+  --hti-radius-sm: 0.5rem;
+  --hti-radius-md: 0.875rem;
+  --hti-radius-lg: 1.25rem;
+  --hti-shadow-xs: 0 1px 2px rgba(26, 27, 25, 0.05);
+  --hti-shadow-sm: 0 4px 14px rgba(26, 27, 25, 0.06);
+  --hti-shadow-md: 0 10px 28px rgba(21, 83, 45, 0.10);
+  --hti-shadow-lg: 0 18px 42px rgba(26, 27, 25, 0.14);
+  --hti-transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}

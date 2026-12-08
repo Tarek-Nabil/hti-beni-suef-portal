@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الأخبار والإعلانات | المعهد التكنولوجي العالي ببني سويف</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/brand-variables.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="news">
+  <div id="hti-header"></div>
+
+  <main>
+    <section class="hti-page-header">
+      <div class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">الرئيسية</a></li>
+            <li class="breadcrumb-item active" aria-current="page">الأخبار والإعلانات</li>
+          </ol>
+        </nav>
+        <h1 class="fw-black mb-2">الأخبار والإعلانات</h1>
+        <p class="mb-0 text-white-50">الأخبار الرسمية والإعلانات الصادرة عن إدارة المعهد</p>
+      </div>
+    </section>
+
+    <section class="hti-section">
+      <div class="container">
+        <div class="hti-card p-3 mb-4">
+          <div class="row g-3 align-items-center">
+            <div class="col-md-6">
+              <div class="input-group">
+                <span class="input-group-text bg-white"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
+                <input type="text" id="news-search" class="form-control" placeholder="ابحث في الأخبار والإعلانات...">
+              </div>
+            </div>
+            <div class="col-md-6 text-md-end">
+              <span class="hti-badge-green" id="news-count-badge">0 خبر</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4" id="news-grid">
+          <div class="col-12 text-center py-5 text-muted">جاري تحميل الأخبار...</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- News Detail Modal -->
+  <div class="modal fade" id="newsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow-lg rounded-4">
+        <div class="modal-header text-white" style="background: var(--hti-gradient-brand);">
+          <h5 class="modal-title fw-bold" id="newsModalTitle">تفاصيل الخبر</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+        </div>
+        <div class="modal-body p-4" id="newsModalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="hti-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/pages/news.js"></script>
+</body>
+</html>

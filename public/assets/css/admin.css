@@ -1,0 +1,221 @@
+/* ==========================================================================
+   HTI Beni Suef - Admin Dashboard Stylesheet
+   ========================================================================== */
+
+body.admin-body {
+  display: block;
+  background-color: var(--hti-bg);
+  font-family: var(--hti-font-family);
+  color: var(--hti-ink);
+  min-height: 100vh;
+}
+
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.admin-sidebar {
+  width: 270px;
+  background-color: var(--hti-charcoal);
+  color: var(--hti-white);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  border-inline-end: 3px solid var(--hti-green);
+  transition: var(--hti-transition);
+}
+
+@media (min-width: 992px) {
+  .admin-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    inset-inline-start: 0;
+    z-index: 1030;
+    overflow-y: auto;
+  }
+  .admin-main {
+    margin-inline-start: 270px;
+  }
+}
+
+.admin-sidebar-header {
+  padding: 1.15rem 1.1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.admin-sidebar-logo {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  background-color: var(--hti-white);
+  padding: 3px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-sidebar-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.admin-nav {
+  padding: 0.9rem 0.75rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.admin-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  text-align: start;
+  padding: 0.7rem 0.9rem;
+  border: none;
+  border-radius: var(--hti-radius-sm);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.82);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--hti-transition);
+}
+
+.admin-nav-btn i {
+  width: 20px;
+  text-align: center;
+  color: var(--hti-orange-light);
+  flex-shrink: 0;
+}
+
+.admin-nav-btn:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--hti-white);
+}
+
+.admin-nav-btn.active {
+  background-color: var(--hti-green);
+  color: var(--hti-white);
+  box-shadow: var(--hti-shadow-xs);
+}
+
+.admin-nav-btn.active i {
+  color: var(--hti-white);
+}
+
+.admin-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-topbar {
+  background-color: var(--hti-white);
+  border-bottom: 1px solid var(--hti-border);
+  padding: 0.8rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.admin-topbar h5 {
+  font-size: clamp(0.95rem, 2.4vw, 1.15rem);
+  white-space: nowrap;
+}
+
+.admin-topbar .btn {
+  white-space: nowrap;
+}
+
+.admin-content {
+  padding: 1.5rem;
+  flex: 1;
+}
+
+@media (max-width: 575.98px) {
+  .admin-topbar {
+    padding: 0.7rem 0.85rem;
+  }
+  .admin-content {
+    padding: 1rem 0.85rem;
+  }
+}
+
+.admin-panel {
+  display: none;
+}
+
+.admin-panel.active {
+  display: block;
+  animation: htiFadeUp 0.3s ease-out both;
+}
+
+.admin-stat-card {
+  background-color: var(--hti-white);
+  border: 1px solid var(--hti-border);
+  border-radius: var(--hti-radius-md);
+  padding: 1.1rem 1.2rem;
+  box-shadow: var(--hti-shadow-xs);
+  border-inline-start: 4px solid var(--hti-green);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.admin-stat-card.accent {
+  border-inline-start-color: var(--hti-orange);
+}
+
+.admin-chart-card {
+  background-color: var(--hti-white);
+  border: 1px solid var(--hti-border);
+  border-radius: var(--hti-radius-md);
+  padding: 1.25rem;
+  box-shadow: var(--hti-shadow-xs);
+  height: 100%;
+}
+
+.admin-chart-wrap {
+  position: relative;
+  height: 280px;
+}
+
+@media (max-width: 991.98px) {
+  .admin-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    inset-inline-start: -290px;
+    z-index: 1045;
+  }
+  .admin-sidebar.open {
+    inset-inline-start: 0;
+  }
+  .admin-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(26, 27, 25, 0.5);
+    z-index: 1040;
+  }
+  .admin-backdrop.show {
+    display: block;
+  }
+}

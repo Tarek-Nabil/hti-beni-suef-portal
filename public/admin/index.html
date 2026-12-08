@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم | المعهد التكنولوجي العالي ببني سويف</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/brand-variables.css">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin-body">
+  <!-- Admin Login Gate -->
+  <div id="admin-login-screen" class="min-vh-100 d-none align-items-center justify-content-center p-3">
+    <div class="hti-card hti-card-accent-top p-4 p-md-5 shadow-lg" style="max-width: 440px; width: 100%;">
+      <div class="text-center mb-4">
+        <img src="../assets/images/hti-logo.jpg" alt="شعار المعهد التكنولوجي العالي ببني سويف" style="max-width: 110px;" class="mb-3">
+        <h4 class="fw-black mb-1">تسجيل الدخول للوحة التحكم</h4>
+        <p class="small text-muted mb-0">المعهد التكنولوجي العالي ببني سويف</p>
+      </div>
+      <div id="admin-login-error" class="mb-3"></div>
+      <form id="admin-login-form">
+        <div class="mb-3">
+          <label class="form-label fw-bold" for="login-username">اسم المستخدم</label>
+          <input type="text" class="form-control" id="login-username" required autocomplete="username">
+        </div>
+        <div class="mb-4">
+          <label class="form-label fw-bold" for="login-password">كلمة المرور</label>
+          <input type="password" class="form-control" id="login-password" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-hti-primary w-100">
+          <i class="fa-solid fa-right-to-bracket ms-1"></i> دخول لوحة التحكم
+        </button>
+      </form>
+      <div class="text-center mt-3">
+        <a href="../index.html" class="small text-muted"><i class="fa-solid fa-arrow-right ms-1"></i> العودة للموقع الرئيسي</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-backdrop" id="admin-backdrop"></div>
+
+  <div class="admin-layout d-none" id="admin-app-shell">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <div class="admin-sidebar-header">
+        <div class="admin-sidebar-logo">
+          <img src="../assets/images/hti-logo.jpg" alt="شعار المعهد التكنولوجي العالي ببني سويف">
+        </div>
+        <div>
+          <div class="fw-bold text-white small">لوحة إدارة المعهد</div>
+          <div class="text-white-50" style="font-size: 0.72rem;">HTI - Beni Suef</div>
+        </div>
+      </div>
+
+      <nav class="admin-nav" aria-label="قائمة لوحة التحكم">
+        <button type="button" class="admin-nav-btn active" data-panel="panel-stats">
+          <i class="fa-solid fa-chart-pie"></i> إحصائيات المعهد
+        </button>
+        <button type="button" class="admin-nav-btn" data-panel="panel-departments">
+          <i class="fa-solid fa-sitemap"></i> إدارة الأقسام
+        </button>
+        <button type="button" class="admin-nav-btn" data-panel="panel-teaching">
+          <i class="fa-solid fa-chalkboard-user"></i> أعضاء هيئة التدريس
+        </button>
+        <button type="button" class="admin-nav-btn" data-panel="panel-students">
+          <i class="fa-solid fa-user-graduate"></i> إدارة الطلاب
+        </button>
+        <button type="button" class="admin-nav-btn" data-panel="panel-admins">
+          <i class="fa-solid fa-user-tie"></i> إدارة الإداريين
+        </button>
+        <button type="button" class="admin-nav-btn" data-panel="panel-classrooms">
+          <i class="fa-solid fa-door-open"></i> القاعات والمعامل
+        </button>
+        <button type="button" class="admin-nav-btn" data-panel="panel-news">
+          <i class="fa-solid fa-newspaper"></i> إدارة الأخبار
+        </button>
+        <button type="button" class="admin-nav-btn" data-panel="panel-events">
+          <i class="fa-solid fa-trophy"></i> الأنشطة والمسابقات
+        </button>
+        <button type="button" class="admin-nav-btn" data-panel="panel-institute">
+          <i class="fa-solid fa-building-columns"></i> بيانات المعهد
+        </button>
+
+        <div class="mt-3 pt-3 px-2 border-top border-secondary border-opacity-25">
+          <div class="text-white-50 fw-bold mb-2 px-2" style="font-size: 0.72rem;">بوابات الإدارات المتخصصة</div>
+          <a href="../portals/index.html" class="admin-nav-btn text-decoration-none"><i class="fa-solid fa-table-cells-large"></i> دليل جميع البوابات</a>
+          <a href="../portals/dean.html" class="admin-nav-btn text-decoration-none"><i class="fa-solid fa-user-tie"></i> لوحة عميد المعهد</a>
+          <a href="../portals/student-affairs.html" class="admin-nav-btn text-decoration-none"><i class="fa-solid fa-user-graduate"></i> لوحة شؤون الطلبة</a>
+          <a href="../portals/finance.html" class="admin-nav-btn text-decoration-none"><i class="fa-solid fa-money-bill-wave"></i> لوحة الشؤون المالية</a>
+          <a href="../portals/control.html" class="admin-nav-btn text-decoration-none"><i class="fa-solid fa-file-signature"></i> لوحة الكنترول</a>
+          <a href="../portals/hr.html" class="admin-nav-btn text-decoration-none"><i class="fa-solid fa-id-card-clip"></i> الموارد البشرية</a>
+          <a href="../portals/youth-care.html" class="admin-nav-btn text-decoration-none"><i class="fa-solid fa-trophy"></i> رعاية الشباب</a>
+          <a href="../portals/pr-media.html" class="admin-nav-btn text-decoration-none"><i class="fa-solid fa-newspaper"></i> العلاقات العامة والتسويق</a>
+          <a href="../portals/secretariat.html" class="admin-nav-btn text-decoration-none"><i class="fa-solid fa-building-user"></i> الأمانة العامة</a>
+          <a href="../portals/operations.html" class="admin-nav-btn text-decoration-none"><i class="fa-solid fa-headset"></i> الأمن والـ IT والصيانة</a>
+        </div>
+      </nav>
+
+      <div class="p-3 border-top border-secondary border-opacity-25">
+        <a href="../index.html" class="btn btn-hti-accent w-100 btn-sm">
+          <i class="fa-solid fa-globe ms-1"></i> عرض الموقع الرئيسي
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="d-flex align-items-center gap-3">
+          <button type="button" class="btn btn-outline-secondary btn-sm d-lg-none" id="sidebar-toggle" aria-label="القائمة">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <h5 class="fw-bold mb-0" id="admin-page-title">إحصائيات المعهد</h5>
+        </div>
+        <div class="d-flex align-items-center gap-2 flex-shrink-0">
+          <span class="hti-badge-green d-none d-lg-inline-flex"><i class="fa-solid fa-database"></i><span>Institute_DB متصل</span></span>
+          <span class="hti-badge-orange d-none d-md-inline-flex" id="admin-user-badge"></span>
+          <button type="button" class="btn btn-sm btn-outline-success" id="btn-refresh-all">
+            <i class="fa-solid fa-rotate"></i><span>تحديث</span>
+          </button>
+          <button type="button" class="btn btn-sm btn-outline-danger" id="btn-admin-logout">
+            <i class="fa-solid fa-right-from-bracket"></i><span>خروج</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="admin-content">
+        <div id="admin-toast-area" class="mb-3"></div>
+
+        <!-- 1. Statistics Panel -->
+        <section class="admin-panel active" id="panel-stats">
+          <div class="row g-3 mb-4" id="admin-kpi-grid"></div>
+          <div class="row g-4">
+            <div class="col-lg-6">
+              <div class="admin-chart-card">
+                <h6 class="fw-bold mb-3">توزيع أعضاء هيئة التدريس حسب القسم</h6>
+                <div class="admin-chart-wrap"><canvas id="chartStaffDept"></canvas></div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="admin-chart-card">
+                <h6 class="fw-bold mb-3">السعة الاستيعابية للقاعات والمعامل حسب الفئة</h6>
+                <div class="admin-chart-wrap"><canvas id="chartRoomsCap"></canvas></div>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="admin-chart-card">
+                <h6 class="fw-bold mb-3">توزيع الكوادر الإدارية حسب الإدارة</h6>
+                <div class="admin-chart-wrap"><canvas id="chartAdminOffice"></canvas></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Departments Panel -->
+        <section class="admin-panel" id="panel-departments">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h6 class="fw-bold mb-0">الأقسام العلمية المسجلة</h6>
+            <button type="button" class="btn btn-hti-primary btn-sm" id="btn-add-dept">
+              <i class="fa-solid fa-plus ms-1"></i> إضافة قسم جديد
+            </button>
+          </div>
+          <div class="hti-card p-3">
+            <div class="table-responsive">
+              <table class="table table-hover hti-table mb-0">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>اسم القسم</th>
+                    <th>رئيس القسم</th>
+                    <th>المبنى</th>
+                    <th>أعضاء التدريس</th>
+                    <th>الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-dept-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Teaching Staff Panel -->
+        <section class="admin-panel" id="panel-teaching">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <h6 class="fw-bold mb-0">أعضاء هيئة التدريس</h6>
+            <button type="button" class="btn btn-hti-primary btn-sm" id="btn-add-teacher">
+              <i class="fa-solid fa-plus ms-1"></i> إضافة عضو هيئة تدريس
+            </button>
+          </div>
+          <div class="hti-card p-3">
+            <div class="table-responsive">
+              <table class="table table-hover hti-table mb-0">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>الاسم</th>
+                    <th>التخصص</th>
+                    <th>القسم العلمي</th>
+                    <th>تاريخ التعيين</th>
+                    <th>الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-teacher-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Students Panel -->
+        <section class="admin-panel" id="panel-students">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <h6 class="fw-bold mb-0">الطلاب المسجلون</h6>
+              <span class="hti-badge-green" id="admin-students-count-badge">0 طالب</span>
+            </div>
+            <button type="button" class="btn btn-hti-primary btn-sm" id="btn-add-student">
+              <i class="fa-solid fa-plus"></i><span>إضافة طالب جديد</span>
+            </button>
+          </div>
+          <div class="hti-card p-3 mb-3">
+            <div class="row g-2 align-items-center">
+              <div class="col-md-6">
+                <div class="input-group">
+                  <span class="input-group-text bg-white"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
+                  <input type="text" id="admin-student-search" class="form-control" placeholder="ابحث باسم الطالب أو البريد الإلكتروني...">
+                </div>
+              </div>
+              <div class="col-md-6">
+                <select id="admin-student-dept-filter" class="form-select">
+                  <option value="">جميع الأقسام العلمية</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="hti-card p-3">
+            <div class="table-responsive">
+              <table class="table table-hover hti-table mb-0">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>اسم الطالب</th>
+                    <th>البريد الإلكتروني</th>
+                    <th>تاريخ الميلاد</th>
+                    <th>القسم العلمي</th>
+                    <th>الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-student-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Administrative Staff & Offices Panel -->
+        <section class="admin-panel" id="panel-admins">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <h6 class="fw-bold mb-0">الموظفون الإداريون</h6>
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-hti-outline btn-sm" id="btn-add-office">
+                <i class="fa-solid fa-building ms-1"></i> إضافة إدارة
+              </button>
+              <button type="button" class="btn btn-hti-primary btn-sm" id="btn-add-admin">
+                <i class="fa-solid fa-plus ms-1"></i> إضافة موظف إداري
+              </button>
+            </div>
+          </div>
+          <div class="hti-card p-3 mb-4">
+            <div class="table-responsive">
+              <table class="table table-hover hti-table mb-0">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>الاسم</th>
+                    <th>المسمى الوظيفي</th>
+                    <th>الإدارة</th>
+                    <th>تاريخ التعيين</th>
+                    <th>الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-staff-list-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <h6 class="fw-bold mb-3">المكاتب والإدارات</h6>
+          <div class="hti-card p-3">
+            <div class="table-responsive">
+              <table class="table table-hover hti-table mb-0">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>اسم الإدارة</th>
+                    <th>الدور</th>
+                    <th>الهاتف</th>
+                    <th>عدد الموظفين</th>
+                    <th>الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-offices-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Classrooms Panel -->
+        <section class="admin-panel" id="panel-classrooms">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h6 class="fw-bold mb-0">القاعات والمدرجات والمعامل</h6>
+            <button type="button" class="btn btn-hti-primary btn-sm" id="btn-add-room">
+              <i class="fa-solid fa-plus ms-1"></i> إضافة قاعة / معمل
+            </button>
+          </div>
+          <div class="hti-card p-3">
+            <div class="table-responsive">
+              <table class="table table-hover hti-table mb-0">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>اسم القاعة / المعمل</th>
+                    <th>التصنيف</th>
+                    <th>السعة</th>
+                    <th>المبنى</th>
+                    <th>الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-rooms-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. News Panel -->
+        <section class="admin-panel" id="panel-news">
+          <div id="news-site-warning" class="alert alert-warning d-none mb-3"></div>
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h6 class="fw-bold mb-0">الأخبار والإعلانات</h6>
+            <button type="button" class="btn btn-hti-primary btn-sm" id="btn-add-news">
+              <i class="fa-solid fa-plus ms-1"></i> نشر خبر جديد
+            </button>
+          </div>
+          <div class="hti-card p-3">
+            <div class="table-responsive">
+              <table class="table table-hover hti-table mb-0">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>العنوان</th>
+                    <th>تاريخ النشر</th>
+                    <th>مقتطف المحتوى</th>
+                    <th>الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-news-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. Activities & Competitions Panel -->
+        <section class="admin-panel" id="panel-events">
+          <div class="row g-4">
+            <div class="col-12">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="fw-bold mb-0">الأنشطة الطلابية</h6>
+                <div class="d-flex gap-2">
+                  <button type="button" class="btn btn-hti-outline btn-sm" id="btn-add-affairs">
+                    <i class="fa-solid fa-hands-helping ms-1"></i> إضافة مكتب رعاية طلاب
+                  </button>
+                  <button type="button" class="btn btn-hti-primary btn-sm" id="btn-add-activity">
+                    <i class="fa-solid fa-plus ms-1"></i> إضافة نشاط
+                  </button>
+                </div>
+              </div>
+              <div class="hti-card p-3">
+                <div class="table-responsive">
+                  <table class="table table-hover hti-table mb-0">
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>اسم النشاط</th>
+                        <th>التاريخ</th>
+                        <th>المكان</th>
+                        <th>مكتب رعاية الطلاب</th>
+                        <th>الإجراءات</th>
+                      </tr>
+                    </thead>
+                    <tbody id="admin-activities-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="fw-bold mb-0">المسابقات والفعاليات</h6>
+                <button type="button" class="btn btn-hti-accent btn-sm" id="btn-add-competition">
+                  <i class="fa-solid fa-plus ms-1"></i> إضافة مسابقة
+                </button>
+              </div>
+              <div class="hti-card p-3">
+                <div class="table-responsive">
+                  <table class="table table-hover hti-table mb-0">
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>اسم المسابقة</th>
+                        <th>التاريخ</th>
+                        <th>الجائزة</th>
+                        <th>الإجراءات</th>
+                      </tr>
+                    </thead>
+                    <tbody id="admin-competitions-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. Institute Info Panel -->
+        <section class="admin-panel" id="panel-institute">
+          <div class="row g-4">
+            <div class="col-lg-6">
+              <div class="hti-card hti-card-accent-top p-4 d-flex flex-column">
+                <h6 class="fw-bold mb-3 d-flex align-items-center gap-2"><i class="fa-solid fa-building-columns text-success"></i><span>البيانات الأساسية للمعهد</span></h6>
+                <form id="form-institute" class="d-flex flex-column flex-grow-1">
+                  <div class="mb-3">
+                    <label class="form-label fw-bold">اسم المعهد</label>
+                    <input type="text" class="form-control" id="inst-name" required maxlength="150">
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label fw-bold">العنوان</label>
+                    <textarea class="form-control" id="inst-address" rows="2" required maxlength="250"></textarea>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label fw-bold">رقم الهاتف</label>
+                    <input type="text" class="form-control" id="inst-phone" maxlength="20" dir="ltr">
+                  </div>
+                  <div class="mt-auto pt-2">
+                    <button type="submit" class="btn btn-hti-primary">حفظ بيانات المعهد</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="hti-card hti-card-orange-top p-4 d-flex flex-column">
+                <h6 class="fw-bold mb-3 d-flex align-items-center gap-2"><i class="fa-solid fa-user-graduate text-warning"></i><span>بيانات عميد المعهد</span></h6>
+                <form id="form-dean" class="d-flex flex-column flex-grow-1">
+                  <div class="mb-3">
+                    <label class="form-label fw-bold">اسم العميد</label>
+                    <input type="text" class="form-control" id="dean-name" required maxlength="150">
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label fw-bold">الهاتف</label>
+                    <input type="text" class="form-control" id="dean-phone" maxlength="20" dir="ltr">
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label fw-bold">البريد الإلكتروني</label>
+                    <input type="email" class="form-control" id="dean-email" required maxlength="150" dir="ltr">
+                  </div>
+                  <div class="mt-auto pt-2">
+                    <button type="submit" class="btn btn-hti-accent">حفظ بيانات العميد</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div class="hti-card p-4">
+                <h6 class="fw-bold mb-3 d-flex align-items-center gap-2"><i class="fa-solid fa-globe text-success"></i><span>إعدادات الموقع الإلكتروني (مطلوبة لنشر الأخبار)</span></h6>
+                <form id="form-website">
+                  <div class="row g-3 align-items-end">
+                    <div class="col-md-5">
+                      <label class="form-label fw-bold">رابط الموقع (URL)</label>
+                      <input type="text" class="form-control" id="site-url" required maxlength="255" dir="ltr" placeholder="https://hti-bs.edu.eg">
+                    </div>
+                    <div class="col-md-5">
+                      <label class="form-label fw-bold">مسؤول الموقع / جهة التواصل</label>
+                      <input type="text" class="form-control" id="site-contact" maxlength="150">
+                    </div>
+                    <div class="col-md-2">
+                      <button type="submit" class="btn btn-hti-primary w-100">حفظ البيانات</button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dynamic CRUD Modal -->
+  <div class="modal fade" id="adminCrudModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg rounded-4">
+        <div class="modal-header text-white" style="background: var(--hti-gradient-brand);">
+          <h5 class="modal-title fw-bold" id="crudModalTitle">نموذج</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+        </div>
+        <form id="crudModalForm">
+          <div class="modal-body p-4" id="crudModalBody"></div>
+          <div class="modal-footer border-0 pt-0 px-4 pb-4">
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal">إلغاء</button>
+            <button type="submit" class="btn btn-hti-primary">حفظ</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>
