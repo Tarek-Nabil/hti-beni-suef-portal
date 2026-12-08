@@ -1,4 +1,18 @@
 {
-  "start": "node server.js",
-  "build": "node -e \"console.log('No build step required')\""
+  "name": "hti-benisuef-portal",
+  "version": "1.0.0",
+  "description": "HTI Beni Suef Portal",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mssql": "^11.0.1"
+  },
+  "optionalDependencies": {
+    "msnodesqlv8": "^4.4.1"
+  }
 }
